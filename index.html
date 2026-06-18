@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phia Sau Mot Cu Nhan | Web game phong chong lua dao</title>
+  <style>
+    :root {
+      --ink: #162033;
+      --muted: #637086;
+      --line: #d9e0eb;
+      --paper: #f6f8fb;
+      --panel: #ffffff;
+      --accent: #0f8b8d;
+      --danger: #c44536;
+      --gold: #f2a541;
+      --green: #2f855a;
+      --blue: #2b6cb0;
+      --shadow: 0 18px 48px rgba(18, 30, 53, .14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+    }
+
+    button { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 248, 251, .9);
+      border-bottom: 1px solid rgba(217, 224, 235, .8);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100vw - 32px));
+      height: 66px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 850;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--ink);
+      flex: 0 0 auto;
+    }
+
+    .mark svg,
+    .icon svg,
+    .tool-btn svg { width: 20px; height: 20px; }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .links a {
+      padding: 9px 10px;
+      border-radius: 8px;
+    }
+
+    .links a:hover { background: #e9eef6; color: var(--ink); }
+
+    .primary,
+    .secondary,
+    .choice,
+    .tool-btn {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .primary:hover,
+    .secondary:hover,
+    .choice:hover,
+    .tool-btn:hover {
+      transform: translateY(-1px);
+      border-color: #a9b6c8;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+      font-weight: 800;
+    }
+
+    .secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 14px;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 760;
+    }
+
+    .hero {
+      min-height: calc(100vh - 66px);
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(10, 16, 29, .12), rgba(10, 16, 29, .82)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760"><rect width="1440" height="760" fill="%23212b3f"/><path d="M0 545h1440v215H0z" fill="%23101823"/><path d="M110 160h315v600H110z" fill="%232c3a51"/><path d="M985 105h330v655H985z" fill="%23314058"/><path d="M470 235h430v525H470z" fill="%23263348"/><g fill="%23f4c95d"><rect x="160" y="220" width="74" height="48"/><rect x="286" y="335" width="74" height="48"/><rect x="1048" y="190" width="78" height="50"/><rect x="1172" y="325" width="78" height="50"/><rect x="568" y="315" width="70" height="46"/><rect x="735" y="398" width="70" height="46"/></g><path d="M620 548c98-96 184-96 282 0v212H620z" fill="%230f8b8d" opacity=".78"/><circle cx="762" cy="480" r="76" fill="%23f2a541" opacity=".9"/><path d="M260 605c160-92 318-88 474 0M795 620c170-104 330-96 486 0" fill="none" stroke="%23f6f8fb" stroke-width="16" opacity=".18"/></svg>');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 72px 0 46px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .9);
+      font-size: .9rem;
+      font-weight: 740;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 18px 0 14px;
+      font-size: clamp(2.45rem, 7vw, 5.7rem);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 0 24px;
+      color: rgba(255, 255, 255, .86);
+      font-size: clamp(1.02rem, 2vw, 1.25rem);
+      line-height: 1.6;
+    }
+
+    .hero-actions,
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 62px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.55rem);
+      letter-spacing: 0;
+      line-height: 1.08;
+    }
+
+    .section .lead {
+      max-width: 720px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1.02rem;
+    }
+
+    .game-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stage,
+    .side-panel,
+    .info-card,
+    .resource-panel {
+      background: rgba(255, 255, 255, .94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .scene-art {
+      min-height: 220px;
+      display: flex;
+      align-items: end;
+      padding: 22px;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(22, 32, 51, .18), rgba(22, 32, 51, .75)), var(--scene-image);
+      background-position: center;
+      background-size: cover;
+    }
+
+    .scene-art h3 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.7rem);
+      line-height: 1.03;
+      letter-spacing: 0;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, .28);
+    }
+
+    .game-content {
+      display: grid;
+      grid-template-columns: minmax(0, .96fr) minmax(280px, .78fr);
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .narration {
+      margin: 0 0 14px;
+      line-height: 1.66;
+      font-size: 1.02rem;
+    }
+
+    .chat {
+      min-height: 222px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f0f4f8;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      line-height: 1.45;
+      font-size: .95rem;
+      word-break: break-word;
+    }
+
+    .bubble.them {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid #dce2ee;
+    }
+
+    .bubble.you {
+      align-self: flex-end;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .choice {
+      width: 100%;
+      min-height: 62px;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      text-align: left;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .icon {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #eef6f6;
+      color: var(--accent);
+    }
+
+    .choice.danger .icon { color: var(--danger); background: #fff0ed; }
+    .choice.clean .icon { color: var(--green); background: #ecf8f0; }
+    .choice-title { display: block; font-weight: 820; line-height: 1.25; }
+    .choice small { display: block; margin-top: 4px; color: var(--muted); line-height: 1.35; }
+
+    .side-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .meter { display: grid; gap: 6px; }
+    .meter-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 780; font-size: .92rem; }
+    .track { height: 10px; overflow: hidden; border-radius: 999px; background: #e7ebf2; }
+    .bar { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .35s ease; }
+    .bar.bad { background: var(--danger); }
+    .bar.warn { background: var(--gold); }
+    .bar.good { background: var(--green); }
+
+    .journal {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .journal h3,
+    .tips-box h3,
+    .resource-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .log {
+      max-height: 230px;
+      margin: 0;
+      padding-left: 18px;
+      overflow: auto;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: .92rem;
+    }
+
+    .tips-box {
+      margin-top: auto;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7fafc;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: .92rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 18px;
+      box-shadow: none;
+    }
+
+    .info-card .icon {
+      margin-bottom: 12px;
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .resources {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(300px, .65fr);
+      gap: 16px;
+    }
+
+    .resource-panel {
+      padding: 20px;
+      box-shadow: none;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .num {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 850;
+    }
+
+    .step strong { display: block; margin-bottom: 3px; }
+    .step span { color: var(--muted); line-height: 1.45; }
+
+    .site-footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .92rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(8, 13, 24, .58);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: min(640px, 100%);
+      padding: 20px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-box h2 { margin: 0 0 8px; }
+    .modal-box p { color: var(--muted); line-height: 1.55; }
+
+    @media (max-width: 980px) {
+      .game-shell,
+      .game-content,
+      .resources {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel { order: -1; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        height: auto;
+        padding: 12px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero { min-height: 680px; }
+      .hero-inner { padding: 52px 0 32px; }
+      .section { padding: 44px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .scene-art { min-height: 180px; padding: 16px; }
+      .game-content, .side-panel { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="Ve dau trang">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path>
+            <path d="M9 12l2 2 4-5"></path>
+          </svg>
+        </span>
+        <span>Phia Sau Mot Cu Nhan</span>
+      </a>
+      <div class="links" aria-label="Dieu huong">
+        <a href="#play">Choi game</a>
+        <a href="#learn">Nhan dien</a>
+        <a href="#action">Can lam gi</a>
+        <a href="#about">Du an</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Web game giao duc cho sinh vien TP.HCM</span>
+        <h1>Phia Sau Mot Cu Nhan</h1>
+        <p>
+          Một trải nghiệm nhập vai ngắn về lừa đảo qua mạng xã hội. Người chơi nhìn thấy cách niềm tin bị thao túng,
+          hậu quả đổ xuống gia đình nạn nhân, và những điểm có thể dừng lại trước khi quá muộn.
+        </p>
+        <div class="hero-actions">
+          <a class="primary" href="#play">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Bat dau choi
+          </a>
+          <a class="secondary" href="#learn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            Xem dau hieu
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <div>
+          <h2>Choi thu kich ban</h2>
+          <p class="lead">Mỗi lựa chọn thay đổi tiền bẩn, niềm tin, lương tâm và hậu quả. Game được viết để cảnh báo, không hướng dẫn phạm pháp.</p>
+        </div>
+        <div class="section-actions">
+          <button class="secondary" id="restartBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+              <path d="M3 3v6h6"></path>
+            </svg>
+            Choi lai
+          </button>
+        </div>
+      </div>
+
+      <div class="game-shell">
+        <section class="stage" aria-label="Man choi">
+          <div class="scene-art" id="sceneArt">
+            <h3 id="sceneTitle"></h3>
+          </div>
+          <div class="game-content">
+            <div>
+              <p class="narration" id="narration"></p>
+              <div class="chat" id="chat"></div>
+            </div>
+            <div class="choices" id="choices"></div>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="Bang thong tin">
+          <div class="toolbar">
+            <button class="tool-btn" id="infoBtn" aria-label="Thong tin" title="Thong tin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 16v-4"></path>
+                <path d="M12 8h.01"></path>
+              </svg>
+            </button>
+            <button class="tool-btn" id="scrollTipsBtn" aria-label="Xem cach phong tranh" title="Xem cach phong tranh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20V10"></path>
+                <path d="m18 14-6 6-6-6"></path>
+                <path d="M4 4h16"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="meter">
+            <div class="meter-head"><span>Tien ban</span><span id="moneyValue">0</span></div>
+            <div class="track"><div class="bar bad" id="moneyBar"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>Niem tin nan nhan</span><span id="trustValue">0</span></div>
+            <div class="track"><div class="bar warn" id="trustBar"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>Luong tam</span><span id="conscienceValue">45</span></div>
+            <div class="track"><div class="bar good" id="conscienceBar"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>Hau qua</span><span id="harmValue">0</span></div>
+            <div class="track"><div class="bar bad" id="harmBar"></div></div>
+          </div>
+
+          <div class="journal">
+            <h3>Nhat ky</h3>
+            <ol class="log" id="log"></ol>
+          </div>
+
+          <div class="tips-box">
+            <h3>Goi y an toan</h3>
+            Khong chuyen tien truoc, khong gui OTP, khong tin loi hua loi nhuan nhanh, va luon xac minh qua kenh doc lap.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="section-head">
+        <div>
+          <h2>Dau hieu can dung lai</h2>
+          <p class="lead">Sinh viên mới lên thành phố thường bị nhắm vào vì áp lực học phí, tiền trọ và việc làm thêm. Những dấu hiệu này nên được xem như đèn đỏ.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="info-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8v5"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="10"></circle>
+            </svg>
+          </div>
+          <h3>Thuc ep quyet dinh nhanh</h3>
+          <p>"Chỉ còn một suất", "phải chuyển ngay", "đừng nói với ai" là cách làm bạn mất thời gian kiểm chứng.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3>Hoi ma OTP hoac thong tin rieng</h3>
+          <p>Mã xác thực, mật khẩu, ảnh giấy tờ và thông tin ngân hàng không bao giờ nên gửi qua chat cho người lạ.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path>
+            </svg>
+          </div>
+          <h3>Loi hua qua tot</h3>
+          <p>Việc nhẹ lương cao, đầu tư lợi nhuận chắc chắn, học bổng không rõ nguồn, tuyển dụng cần đóng phí đều rất đáng nghi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="action">
+      <div class="resources">
+        <div class="resource-panel">
+          <h2>Khi nghi ngo bi lua</h2>
+          <p class="lead">Điều quan trọng nhất là dừng tương tác, giữ bằng chứng và tìm người hỗ trợ ngay. Xấu hổ càng làm kẻ lừa đảo có thêm quyền kiểm soát.</p>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><span><strong>Ngung chuyen tien va khoa kenh lien quan</strong>Đổi mật khẩu, khóa thẻ nếu cần, đăng xuất thiết bị lạ.</span></div>
+            <div class="step"><span class="num">2</span><span><strong>Luu bang chung</strong>Chụp màn hình tin nhắn, tài khoản, số điện thoại, biên lai chuyển khoản.</span></div>
+            <div class="step"><span class="num">3</span><span><strong>Noi voi nguoi dang tin</strong>Báo gia đình, cố vấn học tập, phòng công tác sinh viên hoặc ngân hàng càng sớm càng tốt.</span></div>
+            <div class="step"><span class="num">4</span><span><strong>Canh bao ban be</strong>Chia sẻ dấu hiệu, không chia sẻ lại đường link độc hại, và báo cáo tài khoản giả mạo.</span></div>
+          </div>
+        </div>
+        <aside class="resource-panel" id="about">
+          <h3>Ve du an</h3>
+          <p>
+            Website này có thể dùng trong lớp kỹ năng số, sinh hoạt câu lạc bộ hoặc truyền thông nội bộ trường.
+            Phần game đặt người chơi vào vị trí sai trái để họ thấy cơ chế thao túng và hậu quả thật, từ đó biết bảo vệ mình và bạn bè.
+          </p>
+          <p>
+            Bạn có thể chỉnh lời thoại, thêm nhân vật, hoặc thay bối cảnh thành trường đại học cụ thể tại TP.HCM.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Web game giáo dục. Không mô tả chi tiết thủ thuật phạm pháp; mục tiêu là nhận diện, phòng tránh và hỗ trợ nạn nhân.
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h2>Ve cach choi</h2>
+      <p>
+        Bạn đọc tình huống, chọn phản ứng, rồi quan sát các chỉ số thay đổi. Kết thúc phụ thuộc vào mức hậu quả và lương tâm.
+        Hãy chơi lại vài lần để thấy một lựa chọn dừng lại có thể thay đổi câu chuyện thế nào.
+      </p>
+      <button class="primary" id="closeModal">Da hieu</button>
+    </div>
+  </div>
+
+  <script>
+    const art = {
+      alley: "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 360\"><rect width=\"900\" height=\"360\" fill=\"%23212b3e\"/><path d=\"M0 278h900v82H0z\" fill=\"%23101823\"/><path d=\"M80 50h220v310H80z\" fill=\"%232c3a51\"/><path d=\"M610 30h210v330H610z\" fill=\"%23314058\"/><path d=\"M330 95h250v265H330z\" fill=\"%23263348\"/><g fill=\"%23f4c95d\"><rect x=\"120\" y=\"90\" width=\"48\" height=\"32\"/><rect x=\"206\" y=\"150\" width=\"48\" height=\"32\"/><rect x=\"655\" y=\"82\" width=\"52\" height=\"34\"/><rect x=\"734\" y=\"148\" width=\"52\" height=\"34\"/></g><path d=\"M390 260c60-58 111-58 172 0v100H390z\" fill=\"%230f8b8d\" opacity=\".75\"/><circle cx=\"476\" cy=\"220\" r=\"42\" fill=\"%23f2a541\" opacity=\".88\"/></svg>')",
+      campus: "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 360\"><rect width=\"900\" height=\"360\" fill=\"%23dbeafe\"/><path d=\"M0 260h900v100H0z\" fill=\"%238fc7b5\"/><path d=\"M120 120h660v170H120z\" fill=\"%23ffffff\"/><path d=\"M90 290h720v34H90z\" fill=\"%23c44536\"/><path d=\"M160 155h80v76h-80zM292 155h80v76h-80zM424 155h80v76h-80zM556 155h80v76h-80zM688 155h52v76h-52z\" fill=\"%2399b4d1\"/><path d=\"M450 55 95 120h710z\" fill=\"%23f2a541\"/><circle cx=\"190\" cy=\"280\" r=\"26\" fill=\"%23172033\"/><circle cx=\"710\" cy=\"280\" r=\"26\" fill=\"%23172033\"/></svg>')",
+      room: "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 360\"><rect width=\"900\" height=\"360\" fill=\"%23f5e9dd\"/><path d=\"M0 250h900v110H0z\" fill=\"%23956c55\"/><rect x=\"86\" y=\"92\" width=\"270\" height=\"166\" rx=\"6\" fill=\"%23ffffff\"/><rect x=\"112\" y=\"118\" width=\"218\" height=\"114\" fill=\"%23d9e7f7\"/><rect x=\"580\" y=\"108\" width=\"180\" height=\"200\" fill=\"%23f7f8fb\"/><path d=\"M560 308h220v28H560z\" fill=\"%23172033\"/><path d=\"M430 222c44-50 93-50 138 0v96H430z\" fill=\"%23c44536\"/><circle cx=\"499\" cy=\"178\" r=\"38\" fill=\"%23f2a541\"/></svg>')",
+      home: "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 360\"><rect width=\"900\" height=\"360\" fill=\"%239fb3c8\"/><path d=\"M0 250h900v110H0z\" fill=\"%2358646f\"/><path d=\"M190 150h520v180H190z\" fill=\"%23f7f8fb\"/><path d=\"M150 162 450 68l300 94z\" fill=\"%23c44536\"/><rect x=\"255\" y=\"205\" width=\"96\" height=\"92\" fill=\"%23dbeafe\"/><rect x=\"415\" y=\"198\" width=\"70\" height=\"132\" fill=\"%23956c55\"/><rect x=\"545\" y=\"205\" width=\"96\" height=\"92\" fill=\"%23dbeafe\"/><path d=\"M80 304c130-70 220-58 330 0M480 306c126-76 230-60 344 0\" fill=\"none\" stroke=\"%23172033\" stroke-width=\"18\" opacity=\".35\"/></svg>')"
+    };
+
+    const icons = {
+      mask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9c2-2 4-3 8-3s6 1 8 3v4c0 3-3 5-8 5s-8-2-8-5V9Z"/><path d="M8 12h.01M16 12h.01"/><path d="M9 15c2 1 4 1 6 0"/></svg>',
+      shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>'
+    };
+
+    const scenes = [
+      {
+        title: "Mot tai khoan moi trong dem",
+        art: "alley",
+        text: "Bạn bắt đầu bằng một hồ sơ mạng xã hội giả. Trên màn hình là danh sách sinh viên mới lên thành phố: xa nhà, thiếu tiền, dễ tin vào lời hứa việc nhẹ lương cao.",
+        chat: [["them", "Em là Minh, sinh viên năm nhất. Em đang tìm việc làm thêm buổi tối ạ."], ["you", "Bạn nhìn thấy sự lo lắng trong từng dòng tin nhắn."]],
+        choices: [
+          { label: "Tiep can bang loi hua hap dan", desc: "Niềm tin tăng, nhưng hậu quả cũng bắt đầu.", kind: "danger", icon: "mask", effects: { money: 10, trust: 24, conscience: -10, harm: 12 }, log: "Bạn dùng một lời hứa quá đẹp để kéo Minh tiếp tục trò chuyện." },
+          { label: "Dung lai va gui canh bao", desc: "Bạn phá vai, nhắc Minh kiểm chứng thông tin tuyển dụng.", kind: "clean", icon: "shield", effects: { money: 0, trust: -6, conscience: 18, harm: -8 }, log: "Bạn nhắc Minh không tin việc làm yêu cầu đóng phí hoặc chuyển tiền trước." }
+        ]
+      },
+      {
+        title: "Soi day niem tin",
+        art: "campus",
+        text: "Minh gửi ảnh thẻ sinh viên để chứng minh mình thật sự cần việc. Bạn thấy phía sau ảnh là ký túc xá, chiếc bàn học chật, và một người trẻ đang cố bám lấy thành phố.",
+        chat: [["them", "Nếu việc này thật thì em có thể phụ ba mẹ tiền trọ tháng này."], ["you", "Bạn biết câu nói đó có thể biến thành cái móc rất sắc."]],
+        choices: [
+          { label: "Khai thac ap luc tien tro", desc: "Lời nói nhắm vào nỗi sợ khiến Minh ít kiểm chứng hơn.", kind: "danger", icon: "alert", effects: { money: 18, trust: 18, conscience: -13, harm: 18 }, log: "Bạn biến nỗi lo tiền trọ thành áp lực phải hành động ngay." },
+          { label: "Khuyen Minh hoi nguoi than", desc: "Một cuộc gọi thật có thể cắt đứt vòng thao túng.", kind: "clean", icon: "shield", effects: { money: -3, trust: -10, conscience: 14, harm: -10 }, log: "Bạn khuyên Minh gọi gia đình, cố vấn học tập hoặc phòng công tác sinh viên trước khi quyết định." }
+        ]
+      },
+      {
+        title: "Ma xac thuc khong phai chia khoa dua cho nguoi la",
+        art: "room",
+        text: "Cuộc trò chuyện tiến gần đến ranh giới nguy hiểm. Minh hỏi tại sao phải gửi mã xác thực và thông tin cá nhân. Đây là khoảnh khắc một câu hỏi đúng có thể cứu cả tháng tiền sinh hoạt.",
+        chat: [["them", "Anh ơi, mã này có phải OTP không? Em nghe nói không được gửi cho ai."], ["you", "Tin nhắn dừng lại. Căn phòng như yên tĩnh hơn."]],
+        choices: [
+          { label: "Ep Minh bo qua nghi ngo", desc: "Bạn có thể lấy được nhiều hơn, nhưng cái giá đạo đức nặng hơn.", kind: "danger", icon: "mask", effects: { money: 30, trust: 10, conscience: -18, harm: 24 }, log: "Bạn thúc Minh bỏ qua cảnh báo về mã xác thực. Hậu quả trở nên rõ ràng." },
+          { label: "Thua nhan do la dau hieu lua dao", desc: "Minh có cơ hội khóa tài khoản và báo người lớn.", kind: "clean", icon: "heart", effects: { money: -6, trust: -18, conscience: 22, harm: -16 }, log: "Bạn nói thật: không ai đáng tin lại yêu cầu mã xác thực qua chat." }
+        ]
+      },
+      {
+        title: "Cuoc goi tu nha",
+        art: "home",
+        text: "Mẹ Minh gọi. Giọng bà vỡ ra khi hỏi vì sao tiền đóng học kỳ biến mất. Bạn nghe tiếng quạt cũ, tiếng ba Minh im lặng, và tiếng một gia đình bắt đầu tính chuyện vay mượn.",
+        chat: [["them", "Em sai rồi. Em sợ không dám nói với ba mẹ."], ["you", "Màn hình không còn là màn hình nữa. Nó là một căn nhà có người thật đang chịu đau."]],
+        choices: [
+          { label: "Xoa dau vet va bo di", desc: "Bạn giữ tiền, nhưng hậu quả đổ lên gia đình Minh.", kind: "danger", icon: "mask", effects: { money: 24, trust: -20, conscience: -25, harm: 28 }, log: "Bạn bỏ đi. Số tiền tăng, nhưng tiếng khóc ở đầu dây bên kia không biến mất." },
+          { label: "Gui bang chung de Minh bao cao", desc: "Bạn chọn kết thúc vòng lừa và đối diện trách nhiệm.", kind: "clean", icon: "shield", effects: { money: -15, trust: -15, conscience: 30, harm: -24 }, log: "Bạn gửi lại bằng chứng, hướng dẫn Minh lưu tin nhắn và trình báo." }
+        ]
+      }
+    ];
+
+    const endings = {
+      dark: { title: "Ket thuc: Khong ai thang", art: "home", text: "Bạn có tiền, nhưng Minh nghỉ học một thời gian để đi làm trả nợ. Gia đình em cãi vã vì xấu hổ và bất lực. Tin nhắn cuối cùng không nguyền rủa bạn. Nó chỉ hỏi: 'Sao anh làm vậy với em?'", chat: [["them", "Em tưởng chỉ cần cố gắng là sẽ ổn."], ["you", "Bạn tắt màn hình, nhưng căn nhà ấy vẫn sáng đèn vì lo lắng."]] },
+      mixed: { title: "Ket thuc: Muon nhung chua het", art: "room", text: "Bạn đã gây hại, rồi dừng lại. Minh vẫn mất một phần tiền, nhưng có bằng chứng để báo cáo và được nhà trường hỗ trợ. Vết nứt còn đó, nhưng ít nhất nó không lan thành đổ vỡ.", chat: [["them", "Em sẽ nói với cô cố vấn. Em không muốn bạn khác bị vậy nữa."], ["you", "Lần đầu tiên, lựa chọn của bạn làm giảm đau thay vì tăng nó."]] },
+      clean: { title: "Ket thuc: Pha vai", art: "campus", text: "Bạn chọn phá vỡ kịch bản lừa đảo. Minh thoát khỏi chiếc bẫy, kể lại câu chuyện trong lớp kỹ năng số, và nhiều sinh viên khác học được cách nhận diện nguy cơ.", chat: [["them", "May mà em hỏi lại. Từ nay em sẽ kiểm chứng trước khi tin."], ["you", "Bạn hiểu rằng một cú nhắn cũng có thể cứu người, nếu nó được gửi đúng lúc."]] }
+    };
+
+    let state;
+
+    function freshState() {
+      return { index: 0, money: 0, trust: 0, conscience: 45, harm: 0, logs: [] };
+    }
+
+    function clamp(value) {
+      return Math.max(0, Math.min(100, value));
+    }
+
+    function updateMeters() {
+      [["money", "moneyValue", "moneyBar"], ["trust", "trustValue", "trustBar"], ["conscience", "conscienceValue", "conscienceBar"], ["harm", "harmValue", "harmBar"]].forEach(([key, valueId, barId]) => {
+        const value = clamp(state[key]);
+        document.getElementById(valueId).textContent = value;
+        document.getElementById(barId).style.width = value + "%";
+      });
+    }
+
+    function renderLog() {
+      const log = document.getElementById("log");
+      log.innerHTML = "";
+      state.logs.slice(-7).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        log.appendChild(li);
+      });
+    }
+
+    function renderChat(lines) {
+      const chat = document.getElementById("chat");
+      chat.innerHTML = "";
+      lines.forEach(([speaker, message]) => {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble " + speaker;
+        bubble.textContent = message;
+        chat.appendChild(bubble);
+      });
+    }
+
+    function choose(choice) {
+      Object.entries(choice.effects).forEach(([key, delta]) => {
+        state[key] = clamp(state[key] + delta);
+      });
+      state.logs.push(choice.log);
+      state.index += 1;
+      render();
+    }
+
+    function choiceButton(choice) {
+      const button = document.createElement("button");
+      button.className = "choice " + choice.kind;
+      button.innerHTML = `<span class="icon">${icons[choice.icon]}</span><span><span class="choice-title">${choice.label}</span><small>${choice.desc}</small></span>`;
+      button.addEventListener("click", () => choose(choice));
+      return button;
+    }
+
+    function getEnding() {
+      if (state.harm >= 55 || state.conscience <= 20) return endings.dark;
+      if (state.harm >= 25 || state.money >= 35) return endings.mixed;
+      return endings.clean;
+    }
+
+    function renderEnding() {
+      const ending = getEnding();
+      document.getElementById("sceneTitle").textContent = ending.title;
+      document.getElementById("sceneArt").style.setProperty("--scene-image", art[ending.art]);
+      document.getElementById("narration").textContent = ending.text;
+      renderChat(ending.chat);
+
+      const choices = document.getElementById("choices");
+      choices.innerHTML = "";
+      const report = document.createElement("div");
+      report.className = "tips-box";
+      report.innerHTML = "<h3>Bai hoc rut ra</h3>Khi gặp lời hứa lợi nhuận nhanh, yêu cầu chuyển tiền trước, xin OTP, hoặc thúc ép giữ bí mật, hãy dừng lại, chụp màn hình, hỏi người đáng tin và báo cáo tài khoản.";
+      choices.appendChild(report);
+
+      const restart = document.createElement("button");
+      restart.className = "primary";
+      restart.textContent = "Choi lai";
+      restart.addEventListener("click", start);
+      choices.appendChild(restart);
+      updateMeters();
+      renderLog();
+    }
+
+    function render() {
+      if (state.index >= scenes.length) {
+        renderEnding();
+        return;
+      }
+
+      const scene = scenes[state.index];
+      document.getElementById("sceneTitle").textContent = scene.title;
+      document.getElementById("sceneArt").style.setProperty("--scene-image", art[scene.art]);
+      document.getElementById("narration").textContent = scene.text;
+      renderChat(scene.chat);
+
+      const choices = document.getElementById("choices");
+      choices.innerHTML = "";
+      scene.choices.forEach(choice => choices.appendChild(choiceButton(choice)));
+      updateMeters();
+      renderLog();
+    }
+
+    function start() {
+      state = freshState();
+      state.logs.push("Bạn bước vào câu chuyện. Mỗi lựa chọn sẽ để lại dấu vết.");
+      render();
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", start);
+    document.getElementById("infoBtn").addEventListener("click", () => document.getElementById("modal").classList.add("open"));
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+    document.getElementById("modal").addEventListener("click", event => {
+      if (event.target.id === "modal") document.getElementById("modal").classList.remove("open");
+    });
+    document.getElementById("scrollTipsBtn").addEventListener("click", () => document.getElementById("learn").scrollIntoView({ behavior: "smooth" }));
+
+    start();
+  </script>
+</body>
+</html>
